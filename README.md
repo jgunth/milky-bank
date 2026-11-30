@@ -31,7 +31,7 @@ My wife needed one place to log pumping sessions and see how much milk was store
 ### 1. Google Sheet + backend
 1. Create a new Google Sheet named **Milk Bank**.
 2. Open **Extensions → Apps Script**. Delete the starter code and paste in all of `Code.gs`.
-3. On line 17, change `SECRET` to your own long phrase, e.g. `oak-river-bottle-7731-snow`. Write it down; you'll type it into the phone once.
+3. Near the top, change `SECRET` from `CHANGE_ME` to your own long phrase, e.g. `oak-river-bottle-7731-snow`. Write it down; you'll type it into the phone once.
 4. Pick `setup` in the function dropdown, click **Run**, and approve the permissions. Google will show an "unverified app" warning. That's expected because you wrote the app yourself: choose Advanced → Go to project.
 5. Click **Deploy → New deployment → gear icon → Web app**.
    - Execute as: **Me**
@@ -41,7 +41,7 @@ My wife needed one place to log pumping sessions and see how much milk was store
 > ⚠️ **Gotcha:** if you edit `Code.gs` later, go to **Deploy → Manage deployments → pencil icon → Version: New version → Deploy**. If you skip that, the URL keeps running the old code.
 
 ### 2. Host on GitHub Pages
-1. Create a repo, e.g. `milk-bank`. Upload `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. **Do not upload `Code.gs`**; it contains your secret.
+1. Fork this repo, or create your own and upload `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. The `Code.gs` in this repo is a template with a placeholder secret. Never commit a copy with your real secret.
 2. Go to **Settings → Pages → Deploy from branch → main / root**.
 3. The site will be at `https://<your-username>.github.io/milk-bank/`.
 
