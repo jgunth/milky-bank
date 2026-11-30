@@ -1,14 +1,28 @@
-# Milk Bank
+# Milky Bank 🍼
 
-A small iPhone app (PWA) for tracking breast milk: pumped (+), baby fed (−), donated (−), and tossed (−). The big number at the top is the current bank.
+A simple iPhone app for tracking breast milk: pumped (+), baby fed (−), donated (−), and tossed (−). The big number at the top is how much is in the freezer right now.
 
-**Where the data lives:** a Google Sheet that you own. The phone keeps a working copy so the app opens instantly and still works offline. It never treats that copy as the record, though. Deleting the app, clearing Safari, or losing the phone loses nothing.
+**Live app:** https://jgunth.github.io/milk-bank/
 
-**Safety nets:**
-- Deleting an entry only marks it `deleted = TRUE` in the Sheet. The row stays.
-- Every action has an Undo button.
-- Google Sheets keeps version history (File → Version history).
-- Entries logged offline wait in a queue and sync when signal returns. Retries can never double-add an entry.
+## Why I built it
+
+My wife needed one place to log pumping sessions and see how much milk was stored. The off-the-shelf apps were cluttered or kept her data locked inside their own accounts. So I built her one, with two goals: it had to be quick to use one-handed at 3am, and her data could never quietly disappear.
+
+## What it does
+
+- Logs pumping, feedings, donations, and spilled or expired milk, with a running balance
+- Installs to the iPhone home screen like a regular app, with no App Store needed
+- Works offline. Entries wait in a queue and sync when signal comes back, and retries can never double-count an entry.
+- **Recount:** after counting the bags in the freezer, enter the real total and the app logs a correction instead of rewriting history
+- Every action can be undone, and deleting an entry only flags the row, so the record is never lost
+
+## How it's built
+
+- **Front end:** a single HTML/CSS/JavaScript page set up as a Progressive Web App (PWA), with a service worker for offline use
+- **Data:** a Google Sheet she owns, written to through a Google Apps Script web app. The phone keeps only a working copy, so deleting the app or losing the phone loses nothing.
+- **Security:** a secret key stored only on the phone and checked by the script. The key is never in this repo.
+- **Hosting:** GitHub Pages
+- **Built with:** Claude (Anthropic) as my AI pair-builder. I set the requirements and made the design calls, including where the data lives, how it fails safely, and how it stays private. I deployed it and tested it with the person who uses it every day.
 
 ---
 
