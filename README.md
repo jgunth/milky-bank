@@ -2,7 +2,7 @@
 
 A simple iPhone app for tracking breast milk: pumped (+), baby fed (−), donated (−), and tossed (−). The big number at the top is how much is in the freezer right now.
 
-**Live app:** https://jgunth.github.io/milk-bank/
+**Live app:** https://jgunth.github.io/milky-bank/
 
 ## Why I built it
 
